@@ -120,6 +120,7 @@ class Main {
     public static void main(String[] args) {
         parentSerializableChildNot();
         parentNotSerializableChildYes();
+        parentSerializableChildNot2();
     }
 
     private static void parentNotSerializableChildYes() {
@@ -137,6 +138,15 @@ class Main {
         Chimpanzee c = new Chimpanzee("Alice", 30, 'X');
         SerializationUtils.serialize(c, path);
         Mammal restored = SerializationUtils.deserialize(path);
+        System.out.println("Deserialized: " + restored);
+    }
+
+    private static void parentSerializableChildNot2() {
+        System.out.println("\nparentSerializableChildNot2");
+        String path = "deserialized.ser";
+        Mammal c = new Chimpanzee("Alice", 30, 'X');
+        SerializationUtils.serialize(c, path);
+        Chimpanzee restored = SerializationUtils.deserialize(path);
         System.out.println("Deserialized: " + restored);
     }
 }

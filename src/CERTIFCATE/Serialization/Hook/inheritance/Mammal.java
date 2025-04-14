@@ -73,13 +73,20 @@ class Parent{
         this.name = name;
     }
 
-    /*private void readObject(ObjectInputStream in)
+    private void readObject(ObjectInputStream in)
             throws ClassNotFoundException, IOException {
         in.defaultReadObject();
 
         // custom logic
         this.name = "readObject reflected by Parent";
-    }*/
+    }
+
+    @Override
+    public String toString() {
+        return "Parent{" +
+                "name='" + name + '\'' +
+                '}';
+    }
 }
 
 class Child extends Parent implements Serializable{
@@ -87,6 +94,21 @@ class Child extends Parent implements Serializable{
     public Child(String name, int age) {
         super(name);
         this.age = age;
+    }
+
+    private void readObject(ObjectInputStream in)
+            throws ClassNotFoundException, IOException {
+        in.defaultReadObject();
+
+        // custom logic
+        this.name = "readObject reflected by Child";
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " Child{" +
+                "age=" + age +
+                '}';
     }
 }
 

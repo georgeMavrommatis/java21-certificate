@@ -14,4 +14,28 @@ public class Records {
             this("");
         }
     }
+
+    record test(int count, String title){
+        private static int MAX;
+
+        /*test{
+            System.out.println(count);
+
+        }*/
+        /*test(String title){
+            //this(0, title);
+            this.title = title;
+            this.count = 0;
+        }*/
+
+        /*test(int count, String title){
+            //this(0, title);
+            this.title = title;
+            this.count = count;
+        }*/
+    }
+
+    public static void main(String[] args) {
+        test t = new test(0, "foo");
+    }
 }
