@@ -11,6 +11,12 @@ public class StreamsExamples {
 
         streams();
         listToStream();
+
+        List<String> l1 = new ArrayList<>(Arrays.asList("a", "b", "c"));
+        l1.remove("b");
+        l1.add(1,"v");
+        System.out.println(l1);
+        l1.stream().map(x->x.equals("v")?"g":x).forEach(System.out::print);
     }
 
     private static void listToStream() {

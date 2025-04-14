@@ -15,27 +15,46 @@ public class Records {
         }
     }
 
-    record test(int count, String title){
-        private static int MAX;
+    record testNoConstructorNeeded(String s, Integer count){
 
-        /*test{
-            System.out.println(count);
+    }
 
-        }*/
-        /*test(String title){
-            //this(0, title);
-            this.title = title;
-            this.count = 0;
-        }*/
+    record testOptionalCompactConstructor(String s, Integer count){
+        testOptionalCompactConstructor{
+            //this.count = 0;//this fails because in compact is already done automatically at this point
+        }
+    }
 
-        /*test(int count, String title){
-            //this(0, title);
-            this.title = title;
-            this.count = count;
-        }*/
+    record testOptionalCanonicalConstructor(String s, Integer count){
+        testOptionalCanonicalConstructor(String s, Integer count){
+            this.count = count;//if missing then it fails.
+            this.s = s;//if missing then it fails.
+        }
+    }
+
+    record testOptionalCanonicalConstructorRuntime(String s, Integer count){
+        testOptionalCanonicalConstructorRuntime(String s, Integer count){
+            this.count = count;//if missing then it fails.
+            if(s.length()<2){
+               throw new RuntimeException("s too small"); //todo it will not fail compile because an exception is thrown
+            }else{
+                this.s = s;
+            }
+        }
     }
 
     public static void main(String[] args) {
-        test t = new test(0, "foo");
+        testNoConstructorNeeded r1 = new testNoConstructorNeeded("foo", 1);
+        testOptionalCompactConstructor r2 = new testOptionalCompactConstructor("foo", 2);
+        testOptionalCanonicalConstructor r3 = new testOptionalCanonicalConstructor("foo", 3);
+        System.out.println(r1);
+        System.out.println(r2);
+        System.out.println(r3);
+
+        try{
+            testOptionalCanonicalConstructorRuntime r5 = new testOptionalCanonicalConstructorRuntime("f", 5);
+        }catch (Exception e){
+            System.out.println(e);
+        }
     }
 }
