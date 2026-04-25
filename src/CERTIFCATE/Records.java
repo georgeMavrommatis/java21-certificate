@@ -43,6 +43,17 @@ public class Records {
         }
     }
 
+    record testOptionalCanonicalConstructorInstanceinit(String s, Integer count){
+         /*{//todo Not alloed
+            this.s = "";
+        }*/
+        testOptionalCanonicalConstructorInstanceinit(String s, Integer count){
+            this.count = count;//if missing then it fails.
+            this.s = "count";//if missing then it fails.
+
+        }
+    }
+
     public static void main(String[] args) {
         testNoConstructorNeeded r1 = new testNoConstructorNeeded("foo", 1);
         testOptionalCompactConstructor r2 = new testOptionalCompactConstructor("foo", 2);
