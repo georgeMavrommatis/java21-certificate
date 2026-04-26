@@ -17,6 +17,9 @@ public class MethodOverload {
     public void overloadThis(int a, int b){
         System.out.println("1");
     }
+    public void overloadThis(Integer a, Integer b){
+        System.out.println("1B");
+    }
 
     public void overloadThis(Float a, Float b){
         System.out.println("2");
@@ -61,8 +64,11 @@ class TestUnboxing{
 
 class main{
     public static void main(String[] args) {
+        System.out.println("overallTests\n");
         overallTests();
+        System.out.println("\nboxingAndWidening\n");
         boxingAndWidening();
+        System.out.println("\nunboxingAndWidening\n");
         unboxingAndWidening();
     }
 
